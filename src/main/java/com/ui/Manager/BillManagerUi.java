@@ -38,9 +38,6 @@ public class BillManagerUi extends javax.swing.JFrame {
         initCustom();
     }
 
-<<<<<<< HEAD
-
-=======
     private void initCustom() {
         setTitle("Quản lý hóa đơn");
         setLocationRelativeTo(null); // hiển thị giữa màn hình
@@ -58,7 +55,6 @@ public class BillManagerUi extends javax.swing.JFrame {
         panelCenter.add(new JLabel(">> Danh sách hóa đơn sẽ hiển thị ở đây <<"));
         getContentPane().add(panelCenter, BorderLayout.CENTER);
     }
->>>>>>> 9b1f32a (cập nhật code mới)
 
     private void loadBillData() {
         // Giả sử lấy hóa đơn đầu tiên từ cơ sở dữ liệu

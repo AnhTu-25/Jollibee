@@ -77,6 +77,7 @@ if (user == null) {
         jPanel6 = new javax.swing.JPanel();
         btnLogin = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
+        btnCreateAccount = new javax.swing.JButton();
 
         jPanel3.setBackground(new java.awt.Color(255, 204, 51));
 
@@ -196,12 +197,21 @@ if (user == null) {
             }
         });
 
+        btnCreateAccount.setText("Create Account");
+        btnCreateAccount.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCreateAccountActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
-                .addContainerGap(378, Short.MAX_VALUE)
+                .addContainerGap(260, Short.MAX_VALUE)
+                .addComponent(btnCreateAccount)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnLogin)
@@ -213,7 +223,8 @@ if (user == null) {
                 .addContainerGap(38, Short.MAX_VALUE)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLogin)
-                    .addComponent(jButton2))
+                    .addComponent(jButton2)
+                    .addComponent(btnCreateAccount))
                 .addGap(29, 29, 29))
         );
 
@@ -242,6 +253,10 @@ if (user == null) {
             this.dispose(); // ?�ng JDialog hi?n t?i
         }
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void btnCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {
+        new Register(this, true).setVisible(true);
+    }
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
         // TODO add your handling code here:    
@@ -292,6 +307,7 @@ if (user == null) {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCreateAccount;
     private javax.swing.JButton btnLogin;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;

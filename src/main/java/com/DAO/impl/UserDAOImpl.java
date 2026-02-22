@@ -16,21 +16,21 @@ import java.util.List;
  */
 public class UserDAOImpl implements UserDAO {
 
-    String createSql = "INSERT INTO Users (username, password, fullname, photo, Manager, Enabled) VALUES (?, ?, ?, ?, ?, ?)";
-    String updateSql = "UPDATE Users SET password = ?, fullname = ?, photo = ?, Manager = ?, Enabled = ? WHERE username = ?";
+    String createSql = "INSERT INTO Users (username, password, fullname, photo, Role, Enabled) VALUES (?, ?, ?, ?, ?, ?)";
+    String updateSql = "UPDATE Users SET password = ?, fullname = ?, photo = ?, Role = ?, Enabled = ? WHERE username = ?";
     String deleteSql = "DELETE FROM Users WHERE username = ?";
-    String findAllSql = "SELECT username, password, fullname, photo, Manager, Enabled FROM Users";
-    String findByIdSql = "SELECT username, password, fullname, photo, Manager, Enabled FROM Users WHERE username = ?";
+    String findAllSql = "SELECT username, password, fullname, photo, Role, Enabled FROM Users";
+    String findByIdSql = "SELECT username, password, fullname, photo, Role, Enabled FROM Users WHERE username = ?";
 
     @Override
     public Userr create(Userr entity) {
         Object[] values = {
             entity.getUsername(),
             entity.getPassword(),
-            entity.isEnabled(),
             entity.getFullname(),
             entity.getPhoto(),
-            entity.isManager()
+            entity.getRole(),
+            entity.isEnabled()
         };
         XJdbc.executeUpdate(createSql, values);
         return entity;
@@ -39,12 +39,12 @@ public class UserDAOImpl implements UserDAO {
     @Override
     public void update(Userr entity) {
         Object[] values = {
-            entity.getPassword(), // password
-            entity.getFullname(), // fullname ✅ đúng vị trí
-            entity.getPhoto(), // photo ✅
-            entity.isManager(), // Manager (bit) ✅
-            entity.isEnabled(), // Enabled (bit) ✅
-            entity.getUsername() // WHERE username = ? ✅
+            entity.getPassword(), // 1
+            entity.getFullname(), // 2
+            entity.getPhoto(), // 3
+            entity.getRole(), // 4
+            entity.isEnabled(), // 5
+            entity.getUsername() // 6
         };
         XJdbc.executeUpdate(updateSql, values);
     }

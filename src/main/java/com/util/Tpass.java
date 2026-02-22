@@ -16,20 +16,9 @@ public class Tpass {
             .username("Nguyenanhtu")
             .password("1211")
             .enabled(true)
-            .manager(true)
+            .role("Manager")
             .fullname("Nguyen anh tu")
             .photo("jlb1.jpg")
             .build(); // biến user này sẽ được thay thế sau khi đăng nhập
 
-    public static class user {
-
-        public user() {
-        }
-
-        public static class isManager {
-
-            public isManager() {
-            }
-        }
-    }
 }

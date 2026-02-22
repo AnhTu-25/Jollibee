@@ -5,12 +5,8 @@
 package com.ui;
 
 import com.DAO.UserDAO;
-<<<<<<< HEAD
 import com.DAO.impl.UserDAOImpl;
 import com.util.TDialog;
-=======
-import com.DAO.UserDAOImpl;
->>>>>>> 9b1f32a (cập nhật code mới)
 import com.util.Tpass;
 import java.awt.Frame;
 import java.awt.GridBagConstraints;
@@ -44,17 +40,11 @@ public class Password extends javax.swing.JDialog implements PasswordController{
     
     UserDAO dao = new UserDAOImpl();
 
-<<<<<<< HEAD
- @Override
-public void open() {
-    this.setLocationRelativeTo(null);
-}
-
-=======
+    @Override
     public void open() {
         this.setLocationRelativeTo(null);
     }
->>>>>>> 9b1f32a (cập nhật code mới)
+
 
     public void close() {
         this.dispose();
