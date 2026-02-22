@@ -29,20 +29,20 @@ public void insert(BillDetail detail) {
 
     @Override
     public void update(BillDetail entity) {
-        XJdbc.update(UPDATE,
+        XJdbc.executeUpdate(UPDATE,
                 entity.getSoLuong(),
                 entity.getId());
     }
 
     @Override
     public void deleteById(Long id) {
-        XJdbc.update(DELETE, id);
+        XJdbc.executeUpdate(DELETE, id);
     }
 
     private List<BillDetail> selectBySql(String sql, Object... args) {
         List<BillDetail> list = new ArrayList<>();
         try {
-            ResultSet rs = XJdbc.query(sql, args);
+            ResultSet rs = XJdbc.executeQuery(sql, args);
             while (rs.next()) {
                 BillDetail entity = new BillDetail();
                 entity.setId(rs.getLong("Id"));

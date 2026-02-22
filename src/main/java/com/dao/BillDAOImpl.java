@@ -25,7 +25,7 @@ public class BillDAOImpl implements BillDAO {
 
     @Override
     public void update(Bill entity) {
-        XJdbc.update(UPDATE,
+        XJdbc.executeUpdate(UPDATE,
                 entity.getCardId(),
                 entity.getUsername(),
                 entity.getCheckin(),
@@ -36,13 +36,13 @@ public class BillDAOImpl implements BillDAO {
 
     @Override
     public void deleteById(Long id) {
-        XJdbc.update(DELETE, id);
+        XJdbc.executeUpdate(DELETE, id);
     }
 
     private List<Bill> selectBySql(String sql, Object... args) {
         List<Bill> list = new ArrayList<>();
         try {
-            ResultSet rs = XJdbc.query(sql, args);
+            ResultSet rs = XJdbc.executeQuery(sql, args);
             while (rs.next()) {
                 Bill entity = new Bill();
                 entity.setId(rs.getLong("Id"));
